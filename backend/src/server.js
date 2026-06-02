@@ -1,0 +1,16 @@
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import profileRoutes from './routes/profile.routes.js';
+import achievementRoutes from './routes/achievement.routes.js';
+import issuerRoutes from './routes/issuer.routes.js';
+import verifyRoutes from './routes/verify.routes.js';
+import { errorHandler } from './middleware/errorHandler.js';
+const __filename=fileURLToPath(import.meta.url); const __dirname=path.dirname(__filename);
+const app=express(); const PORT=process.env.PORT||8080;
+app.use(cors({origin:true,credentials:true})); app.use(express.json()); app.use('/uploads',express.static(path.join(__dirname,'../uploads')));
+app.get('/',(req,res)=>res.json({service:'SkillProof API',status:'ok',docs:'/api/health'}));
+app.get('/api/health',(req,res)=>res.json({status:'ok',service:'SkillProof API',port:PORT}));
+app.use('/api/profiles',profileRoutes); app.use('/api/achievements',achievementRoutes); app.use('/api/issuers',issuerRoutes); app.use('/api/verify',verifyRoutes); app.use(errorHandler);
+app.listen(PORT,()=>console.log(`SkillProof API running on http://localhost:${PORT}`));

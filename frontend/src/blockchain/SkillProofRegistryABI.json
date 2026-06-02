@@ -1,0 +1,7 @@
+[
+ {"inputs":[{"internalType":"string","name":"proofId","type":"string"},{"internalType":"address","name":"candidate","type":"address"},{"internalType":"string","name":"title","type":"string"},{"internalType":"string","name":"category","type":"string"},{"internalType":"string","name":"fileHash","type":"string"},{"internalType":"string","name":"ipfsCid","type":"string"}],"name":"createAchievement","outputs":[],"stateMutability":"nonpayable","type":"function"},
+ {"inputs":[{"internalType":"string","name":"proofId","type":"string"}],"name":"verifyAchievement","outputs":[],"stateMutability":"nonpayable","type":"function"},
+ {"inputs":[{"internalType":"string","name":"proofId","type":"string"}],"name":"revokeAchievement","outputs":[],"stateMutability":"nonpayable","type":"function"},
+ {"inputs":[{"internalType":"string","name":"proofId","type":"string"}],"name":"isVerified","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+ {"inputs":[{"internalType":"address","name":"issuer","type":"address"}],"name":"verifiedIssuers","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"}
+]

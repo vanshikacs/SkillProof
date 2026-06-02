@@ -1,0 +1,2 @@
+import React from 'react';
+export default function SectionHeader({eyebrow,title,children}){return <div className="mx-auto mb-8 max-w-3xl text-center"><p className="text-sm font-black uppercase tracking-[0.22em] text-brand">{eyebrow}</p><h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">{title}</h2>{children&&<p className="mt-4 text-slate-600 leading-7">{children}</p>}</div>}

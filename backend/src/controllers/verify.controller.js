@@ -1,0 +1,2 @@
+import { readDb } from '../utils/localDb.js';
+export function verifyProof(req,res){const credential=readDb().achievements.find(a=>a.proofId===req.params.proofId); if(!credential) return res.status(404).json({message:'No valid proof found', credential:null}); res.json({credential,tamperStatus:'Hash available for file integrity comparison',source:credential.anchored?'anchored/local-blockchain-ready':'local-proof'});}

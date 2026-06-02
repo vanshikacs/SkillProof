@@ -1,0 +1,12 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __filename=fileURLToPath(import.meta.url); const __dirname=path.dirname(__filename); const DB=path.join(__dirname,'../../data/db.json');
+const seed={
+ profiles:[{wallet:'0x7A1E00000000000000000000000000000000A11C',name:'Alex Carter',role:'Product Engineer',organization:'Independent Professional',bio:'Builds verifiable software products and contributes to open-source systems.',skills:'React, Solidity, Product Strategy, Open Source',github:'https://github.com/example',linkedin:'https://linkedin.com/in/example',portfolio:'https://example.com'}],
+ issuers:[{wallet:'0x1111111111111111111111111111111111111111',name:'Global Certification Board',authorized:true},{wallet:'0x2222222222222222222222222222222222222222',name:'Institutional Skills Council',authorized:true}],
+ achievements:[{proofId:'SP-2026-1001',candidateWallet:'0x7A1E00000000000000000000000000000000A11C',candidateName:'Alex Carter',title:'AI Systems Certification',category:'Certification',issuerName:'Global Certification Board',description:'Credential proving applied AI systems design and responsible deployment fundamentals.',skills:'AI Systems, Product Engineering',dateEarned:'2026-05-12',fileHash:'7d8f9b2a3c4e5f60123456789abcdef0123456789abcdef0123456789abcde',ipfsCid:'local-cid-1001',status:'Verified',anchored:true,transactionHash:'0xlocalverified1001',createdAt:'2026-05-20T09:00:00.000Z',verifiedAt:'2026-05-21T10:00:00.000Z',issuerWallet:'0x1111111111111111111111111111111111111111'},{proofId:'SP-2026-1002',candidateWallet:'0x7A1E00000000000000000000000000000000A11C',candidateName:'Alex Carter',title:'Open Source Contributor Badge',category:'Open Source',issuerName:'Open Source Foundation',description:'Recognizes meaningful contributions to public developer tooling.',skills:'GitHub, Collaboration, Documentation',dateEarned:'2026-04-02',fileHash:'9a8b7c6d5e4f32100123456789abcdef0123456789abcdef0123456789ab',ipfsCid:'local-cid-1002',status:'Pending',anchored:false,transactionHash:'',createdAt:'2026-05-25T09:00:00.000Z',verifiedAt:'',issuerWallet:''}]
+};
+function ensure(){ if(!fs.existsSync(DB)){fs.mkdirSync(path.dirname(DB),{recursive:true}); fs.writeFileSync(DB,JSON.stringify(seed,null,2));}}
+export function readDb(){ensure(); return JSON.parse(fs.readFileSync(DB,'utf-8'));}
+export function writeDb(data){fs.writeFileSync(DB,JSON.stringify(data,null,2)); return data;}

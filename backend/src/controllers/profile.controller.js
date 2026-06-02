@@ -1,0 +1,3 @@
+import { readDb, writeDb } from '../utils/localDb.js';
+export function getProfile(req,res){const db=readDb(); const profile=db.profiles.find(p=>p.wallet?.toLowerCase()===req.params.wallet.toLowerCase()); res.json({profile:profile||null});}
+export function saveProfile(req,res){const db=readDb(); const wallet=req.body.wallet; if(!wallet) return res.status(400).json({message:'wallet is required'}); const existing=db.profiles.findIndex(p=>p.wallet.toLowerCase()===wallet.toLowerCase()); const profile={...req.body,updatedAt:new Date().toISOString()}; if(existing>=0) db.profiles[existing]={...db.profiles[existing],...profile}; else db.profiles.push({...profile,createdAt:new Date().toISOString()}); writeDb(db); res.json({profile: existing>=0?db.profiles[existing]:profile});}

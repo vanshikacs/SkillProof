@@ -1,0 +1,4 @@
+export const short = (v='') => v ? `${v.slice(0,6)}...${v.slice(-4)}` : 'Not connected';
+export const date = (v) => v ? new Date(v).toLocaleDateString() : '—';
+export const statusClass = (s='Pending') => s === 'Verified' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : s === 'Revoked' ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-amber-700 bg-amber-50 border-amber-200';
+export function trustScore(profile={}, credentials=[]){ const verified=credentials.filter(c=>c.status==='Verified').length; const anchored=credentials.filter(c=>c.anchored).length; const revoked=credentials.filter(c=>c.status==='Revoked').length; const complete=['name','role','organization','bio'].filter(k=>profile[k]).length; const score=Math.max(0,Math.min(100,25+verified*15+anchored*10+complete*5-revoked*18)); return { score, label: score>=80?'High trust':score>=55?'Moderate trust':'Needs verification', verified, anchored, revoked, complete }; }

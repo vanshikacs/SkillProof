@@ -1,0 +1,3 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+export default function RoleCard({icon:Icon,title,desc,button,onClick}){return <button onClick={onClick} className="group panel p-7 text-left transition hover:-translate-y-1 hover:shadow-soft"><div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-brand"><Icon size={25}/></div><h3 className="text-xl font-black text-slate-950">{title}</h3><p className="mt-3 min-h-16 text-sm leading-6 text-slate-600">{desc}</p><div className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand">{button}<ArrowRight size={16} className="transition group-hover:translate-x-1"/></div></button>}
